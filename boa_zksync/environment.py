@@ -119,6 +119,7 @@ class ZksyncEnv(NetworkEnv):
         is_modifying: bool = False,
         override_bytecode: bytes = None,
         contract: ABIContract = None,
+        simulate: bool = False,
     ) -> Any:
         """
         Executes a contract call in the zkSync network.
@@ -127,9 +128,14 @@ class ZksyncEnv(NetworkEnv):
         :param gas: The gas limit for the transaction.
         :param value: The amount of value to send with the transaction.
         :param data: The calldata for the contract function.
+        :param is_modifying: Whether the call modifies state.
+        :param override_bytecode: Optional bytecode to override for the call.
         :param contract: The contract ABI.
+        :param simulate: Simulation flag (must be False, ZKsync does not support simulation mode).
         :return: The return value of the contract function.
         """
+        if simulate:
+            raise NotImplementedError("ZKsync does not support simulation mode")
         sender = self._check_sender(self._get_sender(sender))
         args = ZksyncMessage(sender, to_address, gas or 0, value, data)
 
