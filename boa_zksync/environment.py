@@ -131,9 +131,11 @@ class ZksyncEnv(NetworkEnv):
         :param is_modifying: Whether the call modifies state.
         :param override_bytecode: Optional bytecode to override for the call.
         :param contract: The contract ABI.
-        :param simulate: Simulation flag (ignored, ZKsync does not support simulation mode).
+        :param simulate: Simulation flag (must be False, ZKsync does not support simulation mode).
         :return: The return value of the contract function.
         """
+        if simulate:
+            raise NotImplementedError("ZKsync does not support simulation mode")
         sender = self._check_sender(self._get_sender(sender))
         args = ZksyncMessage(sender, to_address, gas or 0, value, data)
 
